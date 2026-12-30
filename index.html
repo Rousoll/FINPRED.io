@@ -1,103 +1,76 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stock Price Prediction</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #f4f4f9;
-            margin: 0;
-            padding: 0;
-            text-align: center;
-        }
-
-        header {
-            background-color: #2c3e50;
-            color: white;
-            padding: 20px;
-        }
-
-        h1 {
-            font-size: 2.5em;
-        }
-
-        select, button {
-            padding: 10px;
-            margin: 10px;
-            font-size: 1.2em;
-            border: 2px solid #2c3e50;
-            border-radius: 5px;
-        }
-
-        #result {
-            margin-top: 20px;
-            font-size: 1.5em;
-            color: #2c3e50;
-        }
-
-        footer {
-            background-color: #2c3e50;
-            color: white;
-            padding: 10px;
-            margin-top: 20px;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 50px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هل يمكن توقّع السهم؟</title>
+<meta name="description" content="أوقف الزمن عند أي تاريخ، ودع النموذج يتوقّع، ثم قارن بما حدث.">
+<meta name="theme-color" content="#1C2043">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="brand.css">
+<style>.ctl{display:flex;flex-wrap:wrap;gap:16px;align-items:end}.ctl>div{min-width:170px}.ctl .grow{flex:1 1 280px}.chart{direction:ltr;min-height:260px}.chart svg{width:100%;height:auto;overflow:visible}.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}.key span{display:inline-flex;align-items:center;gap:8px}.key span.ar,.key span.en{display:inline}.key i{width:22px;height:5px;border-radius:3px}@media(max-width:620px){.ctl>div{flex:1 1 130px;min-width:0}}</style>
 </head>
-<body>
-    <header>
-        <h1>Stock Price Prediction</h1>
-    </header>
-    <div class="container">
-        <form id="stock-form">
-            <label for="ticker">Select Stock Ticker:</label>
-            <select id="ticker" name="ticker">
-                <option value="AAPL">Apple (AAPL)</option>
-                <option value="GOOGL">Google (GOOGL)</option>
-                <option value="MSFT">Microsoft (MSFT)</option>
-                <option value="2222.SR">Aramco (2222.SR)</option>
-                <!-- Add more options here -->
-            </select>
-            <br>
-            <button type="submit">Predict Price</button>
-        </form>
-        <div id="result">
-            <p><strong>Predicted Price:</strong> $<span id="predicted-price">-</span></p>
-        </div>
-    </div>
-    <footer>
-        <p>Stock Price Prediction Application</p>
-    </footer>
-
-    <script>
-        document.getElementById('stock-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            const ticker = document.getElementById('ticker').value;
-
-            fetch('/predict', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded'
-                },
-                body: `ticker=${ticker}`
-            })
-            .then(response => response.json())
-            .then(data => {
-                document.getElementById('predicted-price').textContent = data.predicted_price.toFixed(2);
-            })
-            .catch(error => {
-                console.error('Error:', error);
-            });
-        });
-    </script>
+<body data-title-ar="هل يمكن توقّع السهم؟" data-title-en="Can you predict a stock?">
+<header class="head">
+  <div class="wrap">
+    <div class="top"><img src="img/rousol-logo-white.svg" width="185" height="129" alt="رُسل"><button class="btn line" id="lang" type="button" aria-label="Switch to English">EN</button></div>
+    <div class="head-text"><h1><span class="ar">هل يمكن توقّع السهم؟</span><span class="en">Can you predict a stock?</span></h1><p class="sub"><span class="ar">أوقف الزمن عند أي تاريخ، ودع النموذج يتوقّع، ثم قارن بما حدث.</span><span class="en">Stop time at any date, let the model forecast, then compare with what happened.</span></p><span class="flag"><span class="ar">تجريبي</span><span class="en">Experimental</span></span></div>
+  </div>
+</header>
+<main class="wrap">
+<div class="note"><p><b><span class="ar">هذه تجربة تعليمية، وليست نصيحة استثمارية.</span><span class="en">This is a learning experiment, not investment advice.</span></b> <span class="ar">الأسعار تاريخية وتنتهي في مارس ٢٠١٣. لا تستخدم النتيجة لقرار بيع أو شراء.</span><span class="en">Prices are historical and end in March 2013. Do not use the result to buy or sell.</span></p></div>
+<div class="box">
+  <div class="ctl">
+    <div><label for="tick"><span class="ar">السهم</span><span class="en">Stock</span></label><select id="tick"><option value="AAPL">Apple</option><option value="GOOG">Google</option><option value="IBM">IBM</option><option value="MSFT">Microsoft</option><option value="own" id="ownOpt" hidden data-ar="ملفي" data-en="My file">ملفي</option></select></div>
+    <div><label for="hor"><span class="ar">مدة التوقّع</span><span class="en">Look ahead</span></label><select id="hor"><option value="4" data-ar="٤ أسابيع" data-en="4 weeks">٤ أسابيع</option><option value="12" selected data-ar="١٢ أسبوعًا" data-en="12 weeks">١٢ أسبوعًا</option><option value="26" data-ar="٢٦ أسبوعًا" data-en="26 weeks">٢٦ أسبوعًا</option></select></div>
+    <div class="grow"><label for="cut"><span class="ar">أوقف الزمن عند</span><span class="en">Stop time at</span> <span id="cutText"></span></label><input type="range" id="cut" min="0" max="100" value="60"></div>
+  </div>
+  <div id="chart" class="chart"></div>
+  <div class="key"><span><i style="background:var(--navy)"></i><span class="ar">السعر حتى التوقّف</span><span class="en">Price up to the stop</span></span><span><i style="background:var(--mandarin)"></i><span class="ar">توقّع النموذج</span><span class="en">Model forecast</span></span><span><i style="background:#EFCDBF;height:14px"></i><span class="ar">المدى المتوقّع (٨٠٪)</span><span class="en">Expected range (80%)</span></span><span><i style="background:var(--thyme)"></i><span class="ar">ما حدث فعلًا</span><span class="en">What really happened</span></span></div>
+  <p id="say" style="font-size:18px" aria-live="polite"></p>
+</div>
+<div class="two" style="margin-top:22px">
+  <section class="box b"><h2><span class="ar">هل النموذج يتوقّع جيدًا؟</span><span class="en">Does the model predict well?</span></h2><p><span class="ar">أعدنا التجربة عند تواريخ كثيرة من الماضي، وقارنّا النموذج بأبسط تخمين ممكن: «السعر لن يتغيّر».</span><span class="en">We repeated the test at many past dates and compared the model with the simplest guess: “the price will not change”.</span></p><div class="nums" id="score"></div><p id="verdict"></p></section>
+  <section class="box"><h2><span class="ar">جرّب سهمًا آخر</span><span class="en">Try another stock</span></h2><p><span class="ar">ارفع ملف CSV فيه عمود للتاريخ وعمود لسعر الإغلاق. يُقرأ الملف داخل جهازك ولا يُرفع إلى أي خادم.</span><span class="en">Upload a CSV with a date column and a closing price column. It is read on your device and not sent to a server.</span></p><div><label for="file"><span class="ar">ملف CSV</span><span class="en">CSV file</span></label><input type="file" id="file" accept=".csv,text/csv"></div><p id="fileMsg" role="status"></p>
+  <h3><span class="ar">كيف يعمل؟</span><span class="en">How does it work?</span></h3><p class="mute"><span class="ar">نموذج انحدار بسيط يتعلّم من تغيّر السعر في آخر ٨ فترات، ولا يرى أي سعر بعد نقطة التوقّف. يحل محل نموذج LSTM في النسخة الأولى، لأنه يحتاج خادمًا.</span><span class="en">A simple regression learns from the last 8 price changes and never sees a price after the stop. It replaces the LSTM of the first version, which needs a server.</span></p></section>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><span><span class="ar">من تطوير رُسل سبوبه</span><span class="en">Built by Rousol Sabobeh</span></span><span class="row" style="gap:22px"><a href="https://rousoll.github.io/portfolio.io/"><span class="ar">موقعي</span><span class="en">My website</span></a><a href="https://linkedin.com/in/rousol-sabobeh" target="_blank" rel="noopener"><span class="ar">لينكدإن</span><span class="en">LinkedIn</span></a></span></div></footer>
+<script src="brand.js"></script>
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script>
+var DAY = 864e5, own = null, cache = {};
+Object.keys(STOCKS).forEach(function(k){ var s = STOCKS[k], a = Date.parse(s.start); s.t = s.p.map(function(_, i){ return a + i * 7 * DAY; }); });
+function series(){ return $('tick').value === 'own' ? own : STOCKS[$('tick').value]; }
+function date(t, long){ return new Date(t).toLocaleDateString(isEn() ? 'en-GB' : 'ar-EG', long ? {year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'} : {year: 'numeric', month: 'short', timeZone: 'UTC'}); }
+function pct(x, d){ return N(x, d === undefined ? 1 : d) + T('٪', '%'); }
+function draw(){
+  var s = series(), H = +$('hor').value, n = s.p.length, min = 60, max = n - 1 - H, cut = Math.round(min + (max - min) * $('cut').value / 100), f = forecast(s.p, cut, H);
+  $('cutText').textContent = date(s.t[cut], true); $('cut').setAttribute('aria-valuetext', date(s.t[cut], true));
+  var from = Math.max(0, cut - 78), W = $('chart').clientWidth || 700, small = W < 520, Ht = small ? 270 : 340, L = 54, R = 10, B = 34, Tp = 14, end = cut + H;
+  var vals = s.p.slice(from, end + 1).concat(f.map(function(q){ return q.low; }), f.map(function(q){ return q.high; })), lo = Math.min.apply(0, vals), hi = Math.max.apply(0, vals), pad = (hi - lo) * .07; lo = Math.max(0, lo - pad); hi += pad;
+  function X(i){ return L + (i - from) / (end - from) * (W - L - R); } function Y(v){ return Tp + (hi - v) / (hi - lo) * (Ht - Tp - B); }
+  function path(a){ return a.map(function(q, i){ return (i ? 'L' : 'M') + X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1); }).join(''); }
+  var past = [], real = [], mid = [[cut, s.p[cut]]], up = [[cut, s.p[cut]]], dn = [[cut, s.p[cut]]], i; for (i = from; i <= cut; i++) past.push([i, s.p[i]]); for (i = cut; i <= end; i++) real.push([i, s.p[i]]); f.forEach(function(q, k){ mid.push([cut + k + 1, q.mid]); up.push([cut + k + 1, q.high]); dn.push([cut + k + 1, q.low]); });
+  var g = ''; for (i = 0; i <= 3; i++) { var v = lo + (hi - lo) * i / 3; g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#F4E2DB" stroke-width="2"/><text x="' + (L - 8) + '" y="' + (Y(v) + 5) + '" text-anchor="end">' + N(v, hi < 20 ? 1 : 0) + '</text>'; }
+  [[from, 'start'], [cut, 'middle'], [end, 'end']].forEach(function(q){ if (small && q[0] === end) return; g += '<text x="' + X(q[0]) + '" y="' + (Ht - 8) + '" text-anchor="' + q[1] + '">' + date(s.t[q[0]]) + '</text>'; });
+  $('chart').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="' + T('رسم السعر والتوقّع', 'Price and forecast chart') + '" font-family="Readex" font-size="13" fill="#565B7C">' + g + '<path d="' + path(up) + path(dn.slice().reverse()).replace('M', 'L') + 'Z" fill="#EFCDBF"/><line x1="' + X(cut) + '" x2="' + X(cut) + '" y1="' + Tp + '" y2="' + (Ht - B) + '" stroke="#1C2043" stroke-width="2" stroke-dasharray="3 6"/><g fill="none" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="' + path(past) + '" stroke="#1C2043"/><path d="' + path(real) + '" stroke="#93A36C"/><path d="' + path(mid) + '" stroke="#EC6A37"/></g></svg>';
+  var a = s.p[end], q = f[H - 1], e = Math.abs(q.mid - a) / a * 100, inn = a >= q.low && a <= q.high;
+  $('say').textContent = T('توقّع النموذج ' + N(q.mid, 2) + '، والسعر وصل فعلًا إلى ' + N(a, 2) + '. فرق ' + pct(e) + '، ' + (inn ? 'والسعر بقي داخل المدى المتوقّع.' : 'والسعر خرج عن المدى المتوقّع.'), 'The model said ' + N(q.mid, 2) + ' and the price reached ' + N(a, 2) + '. It was off by ' + pct(e) + ', ' + (inn ? 'inside the expected range.' : 'outside the expected range.'));
+  var key = $('tick').value + H, b = cache[key] = cache[key] || backtest(s.p, H); if (!b) { $('score').textContent = ''; $('verdict').textContent = ''; return; }
+  $('score').innerHTML = [[pct(b.model), T('متوسط خطأ النموذج', 'Model average error')], [pct(b.naive), T('متوسط خطأ «السعر لن يتغيّر»', '“No change” average error')], [pct(b.inside, 0), T('مرات بقي السعر داخل المدى، والهدف ٨٠٪', 'Times the price stayed in range; the aim is 80%')]].map(function(x){ return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
+  var gain = b.naive - b.model;
+  $('verdict').textContent = Math.abs(gain) < .5 ? T('النتيجة: النموذج قريب جدًا من أبسط تخمين. الأسعار السابقة وحدها لا تكفي لتوقّع السهم.', 'Result: the model is about as good as the simplest guess. Past prices alone are not enough to predict a stock.') : gain > 0 ? T('النتيجة: النموذج أفضل من أبسط تخمين بفرق ' + N(gain, 1) + ' نقطة في هذه الفترة. قد يكون السبب أن السهم كان صاعدًا، وهذا لا يضمن المستقبل.', 'Result: the model beat the simplest guess by ' + N(gain, 1) + ' points in this period. That may just be because the stock was rising, and it promises nothing about the future.') : T('النتيجة: النموذج أسوأ من أبسط تخمين بفرق ' + N(-gain, 1) + ' نقطة. نموذج أعقد لا يعني توقّعًا أدق.', 'Result: the model did worse than the simplest guess by ' + N(-gain, 1) + ' points. A more complex model is not always more accurate.');
+}
+['tick','hor','cut'].forEach(function(id){ $(id).addEventListener('input', draw); });
+$('file').addEventListener('change', function(){
+  var file = this.files[0]; if (!file) return; $('fileMsg').className = '';
+  file.text().then(function(t){ var r = parseCsv(t); if (r.error) { $('fileMsg').className = 'err'; $('fileMsg').textContent = r.error === 'columns' ? T('لم نجد عمود Date وعمود Close. تأكد من أسماء الأعمدة في أول سطر.', 'No Date and Close columns found. Check the names in the first row.') : T('الملف فيه ' + N(r.n) + ' سعرًا فقط، ونحتاج ١٠٠ على الأقل.', 'The file has only ' + N(r.n) + ' prices. At least 100 are needed.'); return; }
+    own = r; Object.keys(cache).forEach(function(k){ if (!k.indexOf('own')) delete cache[k]; }); $('ownOpt').hidden = false; $('tick').value = 'own'; $('fileMsg').textContent = T('تمّت قراءة ' + N(r.p.length) + ' سعرًا. كل «أسبوع» في مدة التوقّع يعني سطرًا واحدًا من ملفك.', N(r.p.length) + ' prices read. Each “week” in the look-ahead means one row of your file.'); draw(); $('chart').scrollIntoView({block: 'center'}); });
+});
+var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(draw, 120); });
+langHooks.push(draw); startLang();
+</script>
 </body>
 </html>
